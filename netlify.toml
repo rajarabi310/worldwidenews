@@ -1,0 +1,8 @@
+[build]
+  command = "mkdir -p dist && cp -R html-code css-code java-script dist/"
+  publish = "dist"
+
+[[redirects]]
+  from = "/"
+  to = "/html-code/"
+  status = 301
