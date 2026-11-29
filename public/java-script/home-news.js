@@ -1,8 +1,8 @@
 
 document.addEventListener("DOMContentLoaded", loadHomepageNews);
 
-const NEWS_API_URL = "http://localhost:5000/api/news";
-const SAVED_NEWS_API_URL = "http://localhost:5000/api/saved-news";
+const NEWS_API_URL = "/api/news";
+const SAVED_NEWS_API_URL = "/api/saved-news";
 const NEWS_DETAIL_PAGE = "./news-detail.html";
 
 let savedNewsIds = new Set();
@@ -148,7 +148,7 @@ function getImageUrl(imagePath) {
 
     if (imagePath.startsWith("http")) return imagePath;
 
-    return `http://localhost:5000/${imagePath.replace(/^\/+/, "")}`;
+    return `/${imagePath.replace(/^\/+/, "")}`;
 }
 
 // NEWS DETAIL LINK

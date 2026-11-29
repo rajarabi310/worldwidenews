@@ -1,2 +1,4 @@
 
-/ /html-code/index.html 301
+
+/api/*  /.netlify/functions/api/:splat  200
+/       /html-code/index.html           301

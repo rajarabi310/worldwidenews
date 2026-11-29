@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", loadCategoryNews);
 
-const API_URL = "http://localhost:5000/api/news";
+const API_URL = "/api/news";
 
 async function loadCategoryNews() {
 
@@ -67,7 +67,7 @@ async function loadCategoryNews() {
 
                 image.src = news.image.startsWith("http")
                     ? news.image
-                    : `http://localhost:5000/${news.image.replace(/^\/+/, "")}`;
+                    : `http:/${news.image.replace(/^\/+/, "")}`;
 
                 image.alt = news.title || "News image";
                 image.loading = "lazy";

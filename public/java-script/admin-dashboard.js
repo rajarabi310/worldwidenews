@@ -4,7 +4,7 @@ const savedTheme = localStorage.getItem("wwnewsAdminTheme") || "light";
 if (savedTheme === "dark") {
     document.body.classList.add("dark-mode");
 }
-const API_URL = "http://localhost:5000/api";
+const API_URL = "/api";
 
 const token = localStorage.getItem("wwnewsAdminToken");
 const adminData = JSON.parse(localStorage.getItem("wwnewsAdmin") || "null");

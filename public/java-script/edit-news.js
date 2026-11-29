@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "/api";
 
 const token = localStorage.getItem("wwnewsAdminToken");
 const adminData = localStorage.getItem("wwnewsAdmin");

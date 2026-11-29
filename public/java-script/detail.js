@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", async function () {
 
-    const API_URL = "http://localhost:5000/api";
+    const API_URL = "/api";
 
     const container = document.getElementById("news-detail-container");
 
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 newsImage.src = news.image
                     ? (news.image.startsWith("http")
                         ? news.image
-                        : `http://localhost:5000/${news.image.replace(/^\/+/, "")}`)
+                        : `/${news.image.replace(/^\/+/, "")}`)
                     : "";
 
                 newsImage.alt = news.title || "News Image";
