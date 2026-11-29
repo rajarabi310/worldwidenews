@@ -1,0 +1,8 @@
+
+[build]
+  command = "npm --prefix backend install"
+  publish = "public"
+
+[functions]
+  directory = "backend/netlify/functions"
+  node_bundler = "esbuild"
