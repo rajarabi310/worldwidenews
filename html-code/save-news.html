@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saved News | WORLD WIDE NEWS</title>
+    <script src="../java-script/theme.js" defer></script>
+     <link rel="stylesheet" href="../css-code/style.css">
+
+    <style>
+        .saved-news-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .saved-news-container h1 {
+            margin-bottom: 10px;
+        }
+
+        .saved-news-subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .saved-news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .saved-news-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .saved-news-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .saved-news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .saved-news-content {
+            padding: 18px;
+        }
+
+        .saved-category {
+            color: #e51d35;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .saved-news-content h3 {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+
+        .saved-news-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .saved-author {
+            font-size: 13px;
+            color: #888;
+            margin-top: 12px;
+        }
+
+        .saved-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .read-news-btn,
+        .remove-saved-btn {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .read-news-btn {
+            background: #222;
+            color: white;
+        }
+
+        .remove-saved-btn {
+            background: #e51d35;
+            color: white;
+        }
+
+        .saved-message {
+            padding: 30px 10px;
+            text-align: center;
+            color: #777;
+            grid-column: 1 / -1;
+        }
+
+        body.dark-mode .saved-news-card {
+            background: #222;
+            color: white;
+            border-color: #444;
+        }
+
+        body.dark-mode .saved-news-content p {
+            color: #ccc;
+        }
+
+        @media(max-width: 600px) {
+            .saved-news-container {
+                padding: 15px;
+            }
+
+            .saved-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="saved-news-container">
+
+        <h1>My Saved News</h1>
+
+        <p class="saved-news-subtitle">
+            Your bookmarked stories, all in one place.
+        </p>
+
+        <div id="savedNewsGrid" class="saved-news-grid">
+            <p class="saved-message">Loading saved news...</p>
+        </div>
+
+    </main>
+
+    <script>
+        const API_URL = "http://localhost:5000/api/saved-news";
+
+        const savedNewsGrid = document.getElementById("savedNewsGrid");
+
+        const token = localStorage.getItem("wwnewsToken");
+
+        // IMAGE URL
+        function getImageUrl(image) {
+
+            if (!image) return "";
+
+            if (image.startsWith("http")) {
+                return image;
+            }
+
+            return `http://localhost:5000/uploads/${image}`;
+        }
+
+
+        // LOAD SAVED NEWS
+        async function loadSavedNews() {
+
+            if (!token) {
+
+                savedNewsGrid.innerHTML = `
+                    <div class="saved-message">
+                        <h3>Please Login First</h3>
+                        <p>Login to see your saved news.</p>
+                        <a href="login.html">Login Now</a>
+                    </div>
+                `;
+
+                return;
+            }
+
+            try {
+
+                const response = await fetch(API_URL, {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.status === 401) {
+
+                    savedNewsGrid.innerHTML = `
+                        <div class="saved-message">
+                            <h3>Session Expired</h3>
+                            <p>Please login again.</p>
+                            <a href="login.html">Login</a>
+                        </div>
+                    `;
+
+                    return;
+                }
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load saved news.");
+                }
+
+                const newsList = data.savedNews || [];
+
+                if (newsList.length === 0) {
+
+                    savedNewsGrid.innerHTML = `
+                        <div class="saved-message">
+                            <h3>No Saved News Yet</h3>
+                            <p>Bookmark your favourite news stories to see them here.</p>
+                            <a href="home.html">Explore Latest News</a>
+                        </div>
+                    `;
+
+                    return;
+                }
+
+                savedNewsGrid.innerHTML = "";
+
+                newsList.forEach(news => {
+
+                    const card = document.createElement("article");
+
+                    card.className = "saved-news-card";
+
+                    const imageUrl = getImageUrl(news.image);
+
+                    const imageHTML = imageUrl
+                        ? `<img src="${imageUrl}" alt="News image" onerror="this.style.display='none'">`
+                        : "";
+
+                    const category = document.createElement("span");
+                    category.className = "saved-category";
+                    category.textContent = news.category || "News";
+
+                    const title = document.createElement("h3");
+                    title.textContent = news.title || "Untitled News";
+
+                    const description = document.createElement("p");
+                    description.textContent =
+                        (news.description || "").substring(0, 160);
+
+                    const author = document.createElement("div");
+                    author.className = "saved-author";
+                    author.textContent = `By ${news.author || "News Desk"}`;
+
+                    const content = document.createElement("div");
+                    content.className = "saved-news-content";
+
+                    content.appendChild(category);
+                    content.appendChild(title);
+                    content.appendChild(description);
+                    content.appendChild(author);
+
+                    const actions = document.createElement("div");
+                    actions.className = "saved-actions";
+
+                    const readButton = document.createElement("a");
+                    readButton.className = "read-news-btn";
+                    readButton.href = `news-detail.html?id=${encodeURIComponent(news._id)}`;
+                    readButton.textContent = "Read Full News";
+
+                    const removeButton = document.createElement("button");
+                    removeButton.className = "remove-saved-btn";
+                    removeButton.textContent = "Remove";
+
+                    removeButton.addEventListener("click", () => {
+                        removeSavedNews(news._id);
+                    });
+
+                    actions.appendChild(readButton);
+                    actions.appendChild(removeButton);
+
+                    content.appendChild(actions);
+
+                    card.innerHTML = imageHTML;
+                    card.appendChild(content);
+
+                    savedNewsGrid.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                console.error("Saved News Error:", error);
+
+                savedNewsGrid.innerHTML = `
+                    <div class="saved-message">
+                        <h3>Something Went Wrong</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+
+            }
+        }
+
+
+        // REMOVE SAVED NEWS
+
+        // REMOVE SAVED NEWS
+        async function removeSavedNews(newsId) {
+
+            try {
+
+                const response = await fetch(`${API_URL}/${newsId}`, {
+                    method: "DELETE",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to remove news.");
+                }
+
+                // Reload saved news without confirmation popup
+                await loadSavedNews();
+
+            } catch (error) {
+
+                console.error("Remove Saved News Error:", error);
+
+                alert(error.message);
+
+            }
+        }
+
+
+        // START
+        loadSavedNews();
+
+    </script>
+
+</body>
+
+</html>

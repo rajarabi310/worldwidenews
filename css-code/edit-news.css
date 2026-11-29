@@ -1,0 +1,199 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+.edit-container {
+    width: 100%;
+    padding: 30px;
+}
+
+.edit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 20px 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.edit-header h1 {
+    font-size: 25px;
+}
+
+#logout-btn {
+    background: #e51d35;
+    color: #fff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.edit-content {
+    max-width: 850px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+#edit-news-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#edit-news-form label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#edit-news-form input,
+#edit-news-form select,
+#edit-news-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+#edit-news-form input:focus,
+#edit-news-form select:focus,
+#edit-news-form textarea:focus {
+    border-color: #e51d35;
+}
+
+#edit-news-form textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.form-actions button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#update-btn {
+    background: #e51d35;
+    color: #fff;
+}
+
+#cancel-btn {
+    background: #e5e7eb;
+    color: #222;
+}
+
+#edit-message {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .edit-container {
+        padding: 12px;
+    }
+
+    .edit-header,
+    .edit-content {
+        padding: 18px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+/* LIGHT AND DARK THEME */
+
+body {
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* DARK MODE BACKGROUND */
+
+body.dark-mode {
+    background: #111111;
+    color: #ffffff;
+}
+
+.dark-mode .edit-container {
+    background: #111111;
+    color: #ffffff;
+}
+
+.dark-mode .edit-header,
+.dark-mode .edit-content {
+    background: #1c1c1c;
+    color: #ffffff;
+}
+
+/* HEADINGS AND LABELS */
+
+.dark-mode h1,
+.dark-mode label {
+    color: #ffffff;
+}
+
+/* INPUT FIELDS */
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+    background: #292929;
+    color: #ffffff;
+    border: 1px solid #555555;
+}
+
+/* PLACEHOLDER */
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+    color: #aaaaaa;
+}
+
+/* BUTTONS */
+
+.dark-mode button {
+    background: #ffffff;
+    color: #111111;
+    border: none;
+}
+
+.dark-mode button:hover {
+    background: #dddddd;
+}
+
+/* CANCEL BUTTON */
+
+.dark-mode #cancel-btn {
+    background: #444444;
+    color: #ffffff;
+}
+
+/* MESSAGE */
+
+.dark-mode #edit-message {
+    color: #ffffff;
+}

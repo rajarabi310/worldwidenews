@@ -1,0 +1,140 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+.users-container {
+    padding: 30px;
+}
+
+.users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 22px 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.users-header h1 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.users-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+#back-btn {
+    background: #e51d35;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.users-content {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.users-summary {
+    margin-bottom: 25px;
+}
+
+.users-summary h2 {
+    font-size: 19px;
+}
+
+.users-summary span {
+    color: #e51d35;
+}
+
+.users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    background: #f8f8f8;
+}
+
+@media (max-width: 600px) {
+    .users-container {
+        padding: 12px;
+    }
+
+    .users-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .users-content {
+        padding: 15px;
+    }
+}
+/* =================================
+   USERS PAGE - DARK MODE
+================================= */
+
+body.dark-mode {
+    background: #151922;
+    color: #f1f5f9;
+}
+
+.dark-mode .users-header,
+.dark-mode .users-content {
+    background: #222936;
+    color: #f1f5f9;
+}
+
+.dark-mode .users-header h1,
+.dark-mode .users-summary h2 {
+    color: #f1f5f9;
+}
+
+.dark-mode .users-header p {
+    color: #b5bdca;
+}
+
+.dark-mode th {
+    background: #303a49;
+    color: #f1f5f9;
+    border-color: #374151;
+}
+
+.dark-mode td {
+    background: #222936;
+    color: #e2e8f0;
+    border-color: #374151;
+}
+
+.dark-mode tbody tr:hover {
+    background: #303a49;
+}

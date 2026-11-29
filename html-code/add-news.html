@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add News | WORLD WIDE NEWS</title>
+    <link rel="stylesheet" href="../css-code/add-news.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>WORLD WIDE</h2>
+                <span>NEWS ADMIN</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="./admin-dashboard.html">Dashboard</a>
+                <a href="./manage-news.html">Manage News</a>
+                <a href="./add-news.html" class="active">Add News</a>
+                <a href="./categories.html">Categories</a>
+                <a href="./users.html">Users</a>
+                <a href="./settings.html">Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="page-header">
+                <div>
+                    <h1>Add New Article</h1>
+                    <p>Create and publish a new news article.</p>
+                </div>
+
+                <a href="./admin-dashboard.html" class="back-btn">
+                    Back to Dashboard
+                </a>
+            </header>
+
+            <section class="form-container">
+
+                <form id="news-form" enctype="multipart/form-data">
+
+                    <div class="form-group">
+                        <label for="title">News Title</label>
+                        <input type="text" id="title" name="title"
+                            placeholder="Enter news headline" required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+
+                            <select id="category" name="category" required>
+                                <option value="">Loading categories...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="author">Author Name</label>
+                            <input type="text" id="author" name="author"
+                                value="News Desk" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Short Description</label>
+                        <textarea id="description" name="description"
+                            rows="3" placeholder="Write a short news summary..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Upload News Image</label>
+                        <input type="file" id="image" name="image" accept="image/*">
+                        <small>JPG, PNG, WEBP — Maximum size 5 MB</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">Full News Content</label>
+                        <textarea id="content" name="content" rows="12"
+                            placeholder="Write your complete news article here..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" name="status"
+                            value="Draft" class="draft-btn">
+                            Save as Draft
+                        </button>
+
+                        <button type="submit" name="status"
+                            value="Published" class="publish-btn">
+                            Publish News
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../java-script/add-news.js"></script>
+
+</body>
+</html>

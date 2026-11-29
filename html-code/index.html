@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORLD WIDE NEWS Home</title>
+     <script src="../java-script/theme.js" defer></script>
+    <link rel="stylesheet" href="../css-code/style.css">
+</head>
+<body>
+
+<header>
+    <div class="top-header">
+        <div class="logo">
+            <div class="logo-box">W</div>
+        </div>
+
+        <div class="logo-text">
+            <h1>WORLD WIDE</h1>
+            <span>NEWS</span>
+        </div>
+
+        <div class="header-actions">
+            <div id="auth-buttons">
+                <a href="./login.html" class="header-login-btn">Sign In</a>
+                <a href="./signup.html" class="header-signup-btn">Sign Up</a>
+            </div>
+
+            <div class="user-account" id="user-account" style="display: none;">
+                <button class="account-btn" id="account-btn">
+                    <span class="user-avatar" id="user-avatar">U</span>
+                    <span id="header-user-name">User</span>
+                    <span>⌄</span>
+                </button>
+
+                <div class="account-dropdown" id="account-dropdown">
+                    <div class="dropdown-user-info">
+                        <strong id="dropdown-user-name">User</strong>
+                        <small id="dropdown-user-email"></small>
+                    </div>
+                    <a href="./profile.html">My Profile</a>
+                    <a href="./save-news.html">Saved News</a>
+                    <a href="./account-setting.html">Account Settings</a>
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <button class="menu-toggle" aria-expanded="false"
+            onclick="this.setAttribute('aria-expanded',
+            this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')">
+            ☰ Menu
+        </button>
+
+        <div class="nav-links">
+            <a href="./home.html">Home</a>
+            <a href="./news.html">News</a>
+            <a href="./world.html">World</a>
+            <a href="./politics.html">Politics</a>
+            <a href="./Business.html">Business</a>
+            <a href="./Technology.html">Technology</a>
+            <a href="./Science.html">Science</a>
+            <a href="./Health.html">Health</a>
+            <a href="./Entertainment.html">Entertainment</a>
+            <a href="./Sports.html">Sports</a>
+            <a href="./Environment.html">Environment</a>
+        </div>
+    </nav>
+</header>
+
+<main class="main-content">
+
+    <!-- TOP ADVERTISEMENT -->
+    <section class="ad-section">
+        <div class="ad-large"><span>Advertisement</span></div>
+        <div class="ad-small"><span>Advertisement</span></div>
+    </section>
+
+    <!-- BREAKING NEWS AND CATEGORY LINKS -->
+    <section class="breaking-layout">
+        <div class="breaking-news-box">
+            <div class="section-heading"><h2>Breaking News</h2></div>
+            <div class="breaking-list" id="breaking-news-container">
+                <p>Loading published news...</p>
+            </div>
+        </div>
+
+        <aside class="news-categories">
+            <div class="section-heading"><h2>News Categories</h2></div>
+            <a href="./world.html">World Affairs</a>
+            <a href="./politics.html">Politics</a>
+            <a href="./Business.html">Business</a>
+            <a href="./Technology.html">Technology</a>
+            <a href="./Science.html">Science</a>
+            <a href="./Health.html">Health</a>
+            <a href="./Entertainment.html">Entertainment</a>
+            <a href="./Sports.html">Sports</a>
+            <a href="./Environment.html">Environment</a>
+        </aside>
+    </section>
+
+    <!-- FEATURED STORY FROM CMS -->
+    <section class="featured-breaking">
+        <div class="featured-main">
+            <div class="section-heading"><h2>Top Published Story</h2></div>
+            <div id="featured-news-container">
+                <p>Loading featured news...</p>
+            </div>
+        </div>
+
+        <aside class="featured-side" id="featured-side-container">
+            <p>Loading more stories...</p>
+        </aside>
+    </section>
+
+    <!-- LATEST PUBLISHED NEWS FROM CMS -->
+    <section class="latest-news">
+        <div class="section-heading"><h2>Latest Published News</h2></div>
+        <div class="latest-grid" id="cms-news-container">
+            <p>Loading latest news...</p>
+        </div>
+    </section>
+
+    <!-- CATEGORY SECTIONS: ALL CONTENT COMES FROM CMS -->
+    <section class="world-section">
+        <div class="section-heading">
+            <h2>World News</h2>
+            <a href="./world.html">View All World News →</a>
+        </div>
+        <div class="world-grid" id="home-world-container">
+            <p>Loading World News...</p>
+        </div>
+    </section>
+
+    <section class="politics-section main-content">
+        <div class="politics-ad"><span>Advertisement</span></div>
+        <div class="section-heading">
+            <h2>Politics News</h2>
+            <a href="./politics.html">View All Politics News →</a>
+        </div>
+        <div class="politics-layout" id="home-politics-container">
+            <p>Loading Politics News...</p>
+        </div>
+    </section>
+
+    <section class="business-section main-content">
+        <div class="business-ad"><span>Advertisement</span></div>
+        <div class="section-heading">
+            <h2>Business &amp; Finance</h2>
+            <a href="./Business.html">View All Business News →</a>
+        </div>
+        <div class="business-layout" id="home-business-container">
+            <p>Loading Business News...</p>
+        </div>
+    </section>
+
+    <section class="technology-section main-content">
+        <div class="technology-ad"><span>Advertisement</span></div>
+        <div class="section-heading">
+            <h2>Technology News</h2>
+            <a href="./Technology.html">View All Technology News →</a>
+        </div>
+        <div class="technology-layout" id="home-technology-container">
+            <p>Loading Technology News...</p>
+        </div>
+    </section>
+
+    <section class="science-section main-content">
+        <div class="science-ad"><span>Advertisement</span></div>
+        <div class="section-heading">
+            <h2>Science &amp; Discoveries</h2>
+            <a href="./Science.html">View All Science News →</a>
+        </div>
+        <div class="science-layout" id="home-science-container">
+            <p>Loading Science News...</p>
+        </div>
+    </section>
+
+    <section class="health-section">
+        <div class="health-ad"><span>Advertisement</span></div>
+        <div class="section-heading">
+            <h2>Health News</h2>
+            <a href="./Health.html">View All Health News →</a>
+        </div>
+        <div class="health-layout" id="home-health-container">
+            <p>Loading Health News...</p>
+        </div>
+    </section>
+
+    <section class="entertainment-section">
+        <div class="entertainment-ad"><span>Advertisement</span></div>
+        <div class="section-heading">
+            <h2>Entertainment News</h2>
+            <a href="./Entertainment.html">View All Entertainment News →</a>
+        </div>
+        <div class="entertainment-layout" id="home-entertainment-container">
+            <p>Loading Entertainment News...</p>
+        </div>
+    </section>
+
+    <section class="sports-section">
+        <div class="sports-ad"><span>Advertisement</span></div>
+        <div class="section-heading">
+            <h2>Sports News</h2>
+            <a href="./Sports.html">View All Sports News →</a>
+        </div>
+        <div class="sports-layout" id="home-sports-container">
+            <p>Loading Sports News...</p>
+        </div>
+    </section>
+
+    <section class="environment-section">
+        <div class="environment-ad"><span>Advertisement</span></div>
+        <div class="section-heading">
+            <h2>Environment News</h2>
+            <a href="./Environment.html">View All Environment News →</a>
+        </div>
+        <div class="environment-layout" id="home-environment-container">
+            <p>Loading Environment News...</p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <!-- <div class="newsletter">
+        <div class="newsletter-info">
+            <div class="mail-icon">✉</div>
+            <div>
+                <h3>The Global Brief</h3>
+                <p>Essential news and context, in your inbox every weekday.</p>
+            </div>
+        </div> -->
+<!-- 
+        <form class="newsletter-form">
+            <input type="email" placeholder="Email address" required>
+            <button type="submit">Subscribe</button>
+        </form> -->
+    </div>
+
+    <div class="footer-main">
+        <div class="footer-brand">
+            <div class="logo">
+                <div class="logo-box">W</div>
+                <h2>WORLD WIDE</h2>
+                <h3>NEWS</h3>
+            </div>
+            <p>Independent international journalism for an interconnected world.</p>
+            <div class="social-links">
+                <a href="#">in</a>
+                <a href="#">f</a>
+                <a href="#">𝕏</a>
+                <a href="#">▶</a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <a href="./news.html">News</a>
+            <a href="./world.html">World</a>
+            <a href="./politics.html">Politics</a>
+            <a href="./Business.html">Business</a>
+            <a href="./Technology.html">Technology</a>
+            <a href="./Science.html">Science</a>
+            <a href="./Health.html">Health</a>
+            <a href="./Entertainment.html">Entertainment</a>
+            <a href="./Sports.html">Sports</a>
+            <a href="./Environment.html">Environment</a>
+        </div>
+
+        <div class="footer-column">
+            <a href="./Terms-Conditions.html">Terms of Use</a>
+            <a href="./about.html">About the Worldwide</a>
+            <a href="./privacy-policy.html">Privacy Policy</a>
+            <a href="./cookies.html">Cookie</a>
+            <a href="./do-not-sell.html">Do Not Share or Sell My Info</a>
+            <a href="./contact.html">Contact the Worldwide</a>
+            <a href="./advertise.html">Advertise With Us</a>
+        </div>
+
+        <div class="footer-column contact-column">
+            <h3>Contact</h3>
+            <a href="mailto:newsroom@worldwidenews.com">newsroom@worldwidenews.com</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 WORLD WIDE NEWS. All rights reserved.</p>
+        <div class="bottom-links">
+            <a href="./about.html">About Us</a>
+            <a href="./privacy-policy.html">Privacy</a>
+            <a href="./Terms-Conditions.html">Terms</a>
+            <a href="./contact.html">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script src="../java-script/account.js"></script>
+<script src="../java-script/home-news.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    transition: 0.3s;
+}
+
+.settings-container {
+    padding: 30px;
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 22px 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.settings-header h1 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.settings-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+#back-btn {
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.settings-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.settings-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.settings-card h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.settings-card p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* THEME SWITCH */
+
+.theme-setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.theme-switch {
+    position: relative;
+    width: 55px;
+    height: 28px;
+}
+
+.theme-switch input {
+    display: none;
+}
+
+.theme-slider {
+    position: absolute;
+    inset: 0;
+    background: #ccc;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.theme-slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.theme-switch input:checked + .theme-slider {
+    background: #e51d35;
+}
+
+.theme-switch input:checked + .theme-slider::before {
+    transform: translateX(27px);
+}
+
+/* PASSWORD FORM */
+
+#password-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#password-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+}
+
+#password-form button,
+#logout-btn {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #e51d35;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#message {
+    margin-top: 15px;
+}
+
+/* DARK MODE */
+
+body.dark-mode {
+    background: #151922;
+    color: #f1f1f1;
+}
+
+.dark-mode .settings-header,
+.dark-mode .settings-card {
+    background: #222936;
+}
+
+.dark-mode .settings-header p,
+.dark-mode .settings-card p {
+    color: #b5bdca;
+}
+
+.dark-mode #back-btn {
+    background: #444e5e;
+}
+
+.dark-mode #password-form input {
+    background: #151922;
+    color: #fff;
+    border-color: #444e5e;
+}
+
+@media (max-width: 700px) {
+    .settings-container {
+        padding: 12px;
+    }
+
+    .settings-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .settings-content {
+        grid-template-columns: 1fr;
+    }
+}

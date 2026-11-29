@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage News | WORLD WIDE NEWS</title>
+    <link rel="stylesheet" href="../css-code/manage-news.css">
+</head>
+<body>
+
+    <div class="manage-container">
+
+        <header class="manage-header">
+            <h1>Manage News</h1>
+            <button id="logout-btn">Logout</button>
+        </header>
+
+        <div class="manage-content">
+            <h2>All News Articles</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="news-table-body">
+                        <tr>
+                            <td colspan="6">Loading news...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../java-script/manage-news.js"></script>
+</body>
+</html>

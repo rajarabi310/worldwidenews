@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings | WORLD WIDE NEWS</title>
+    <script src="../java-script/theme.js" defer></script>
+    <link rel="stylesheet" href="../css-code/settings.css">
+</head>
+
+<body>
+
+    <div class="settings-container">
+
+        <header class="settings-header">
+            <div>
+                <h1>Admin Settings</h1>
+                <p>Manage your admin account</p>
+            </div>
+
+            <button id="back-btn">Back to Dashboard</button>
+        </header>
+
+        <main class="settings-content">
+
+            <section class="settings-card">
+                <h2>Appearance</h2>
+                <p>Choose your preferred dashboard theme.</p>
+
+                <div class="theme-setting">
+                    <span>Dark / Light Mode</span>
+
+                    <label class="theme-switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="theme-slider"></span>
+                    </label>
+                </div>
+
+                <p id="theme-label">Light Mode</p>
+            </section>
+
+            <section class="settings-card">
+                <h2>Change Password</h2>
+                <p>Update your admin account password.</p>
+
+                <form id="password-form">
+
+                    <label>Current Password</label>
+                    <input type="password" id="current-password" required>
+
+                    <label>New Password</label>
+                    <input type="password" id="new-password" required>
+
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirm-password" required>
+
+                    <button type="submit">Update Password</button>
+
+                    <p id="message"></p>
+
+                </form>
+            </section>
+
+            <section class="settings-card logout-card">
+                <h2>Logout</h2>
+                <p>Sign out from your admin account.</p>
+
+                <button id="logout-btn">Logout</button>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../java-script/settings.js"></script>
+
+</body>
+</html>

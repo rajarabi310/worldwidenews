@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | WORLD WIDE NEWS</title>
+
+    <link rel="stylesheet" href="../css-code/admin-dashboard.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <h2>WORLD WIDE</h2>
+                <span>NEWS ADMIN</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="./admin-dashboard.html" class="active">Dashboard</a>
+                <a href="./manage-news.html">Manage News</a>
+                <a href="./add-news.html">Add News</a>
+                <a href="./categories.html">Categories</a>
+                <a href="./users.html">Users</a>
+                <a href="./settings.html">Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logout-btn">Logout</button>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to WORLD WIDE NEWS CMS</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <h4>Website Admin</h4>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- OVERVIEW -->
+            <section class="dashboard-overview">
+
+                <div class="stat-card">
+                    <h3>Total News</h3>
+                    <h2 id="total-news">0</h2>
+                    <p>All articles</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Published News</h3>
+                    <h2 id="published-news">0</h2>
+                    <p>Live articles</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Draft News</h3>
+                    <h2 id="draft-news">0</h2>
+                    <p>Unpublished articles</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <h2 id="total-users">0</h2>
+                    <p>Registered accounts</p>
+                </div>
+
+            </section>
+
+            <!-- NEWS MANAGEMENT -->
+            <section class="news-management">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Recent News</h2>
+                        <p>Manage your latest articles</p>
+                    </div>
+
+                    <button id="add-news-btn">
+                        + Add New Article
+                    </button>
+
+                </div>
+
+                <!-- NEWS TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Author</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="news-table-body">
+                            <tr>
+                                <td colspan="6">
+                                    Loading news...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../java-script/admin-dashboard.js"></script>
+
+</body>
+</html>

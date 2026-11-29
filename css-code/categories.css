@@ -1,0 +1,227 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+.categories-container {
+    width: 100%;
+    padding: 30px;
+}
+
+.categories-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 22px 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.categories-header h1 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.categories-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+#back-btn {
+    background: #e51d35;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.categories-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.category-form-section,
+.category-list-section {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.category-form-section h2,
+.category-list-section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+#category-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#category-form label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#category-form input,
+#category-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+#category-form input:focus,
+#category-form textarea:focus {
+    border-color: #e51d35;
+}
+
+#category-form textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.form-actions button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#save-btn {
+    background: #e51d35;
+    color: #fff;
+}
+
+#cancel-btn {
+    background: #e5e7eb;
+    color: #222;
+}
+
+#category-message {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.category-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    background: #f8f8f8;
+}
+
+@media (max-width: 600px) {
+    .categories-container {
+        padding: 12px;
+    }
+
+    .categories-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .category-form-section,
+    .category-list-section {
+        padding: 16px;
+    }
+}
+/* =================================
+   CATEGORIES PAGE - DARK MODE
+================================= */
+
+body.dark-mode {
+    background: #151922;
+    color: #f1f5f9;
+}
+
+.dark-mode .categories-header,
+.dark-mode .category-form-section,
+.dark-mode .category-list-section {
+    background: #222936;
+    color: #f1f5f9;
+}
+
+.dark-mode .categories-header h1,
+.dark-mode .category-form-section h2,
+.dark-mode .category-list-section h2 {
+    color: #f1f5f9;
+}
+
+.dark-mode .categories-header p {
+    color: #b5bdca;
+}
+
+.dark-mode #category-form label {
+    color: #e2e8f0;
+}
+
+.dark-mode #category-form input,
+.dark-mode #category-form textarea {
+    background: #151922;
+    color: #fff;
+    border-color: #4b5563;
+}
+
+.dark-mode #category-form input::placeholder,
+.dark-mode #category-form textarea::placeholder {
+    color: #9ca3af;
+}
+
+.dark-mode #cancel-btn {
+    background: #303a49;
+    color: #fff;
+}
+
+.dark-mode th {
+    background: #303a49;
+    color: #f1f5f9;
+    border-color: #374151;
+}
+
+.dark-mode td {
+    background: #222936;
+    color: #e2e8f0;
+    border-color: #374151;
+}
+
+.dark-mode tbody tr:hover {
+    background: #303a49;
+}

@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Email | WORLD WIDE NEWS</title>
+     <script src="../java-script/theme.js" defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .verify-container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #172033;
+            margin-bottom: 25px;
+        }
+
+        .logo span {
+            color: #e51d35;
+        }
+
+        h2 {
+            color: #172033;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #687386;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        #otp-email {
+            color: #e51d35;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d5dbe5;
+            border-radius: 7px;
+            font-size: 22px;
+            text-align: center;
+            letter-spacing: 8px;
+            outline: none;
+            margin-bottom: 20px;
+        }
+
+        input:focus {
+            border-color: #e51d35;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #e51d35;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c8172d;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #verify-otp-message {
+            margin-top: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #687386;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #e51d35;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="verify-container">
+
+        <div class="logo">
+            WORLD WIDE <span>NEWS</span>
+        </div>
+
+        <h2>Verify Your Email</h2>
+
+        <p class="description">
+            We have sent a 6-digit verification code to:
+            <br><br>
+            <span id="otp-email">Your Email</span>
+        </p>
+
+        <form id="verify-otp-form">
+
+            <input
+                type="text"
+                id="otp"
+                placeholder="000000"
+                maxlength="6"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                autocomplete="one-time-code"
+                required
+            >
+
+            <button type="submit" id="verify-otp-btn">
+                Verify OTP
+            </button>
+
+            <p id="verify-otp-message"></p>
+
+        </form>
+
+        <a href="./signup.html" class="back-link">
+            Back to Signup
+        </a>
+
+    </div>
+
+    <script src="../java-script/auth.js"></script>
+
+</body>
+</html>

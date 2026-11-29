@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | WORLD WIDE NEWS</title>
+
+    <meta name="description" content="Contact the WORLD WIDE NEWS team for questions, feedback and editorial inquiries.">
+     <script src="../java-script/theme.js" defer></script>
+    <link rel="stylesheet" href="../css-code/style.css">
+
+    <style>
+        .contact-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 25px;
+        }
+
+        .contact-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .contact-heading h1 {
+            font-size: 38px;
+            color: #102b42;
+            margin-bottom: 12px;
+        }
+
+        .contact-heading p {
+            color: #66717d;
+            line-height: 1.7;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+        }
+
+        .contact-info,
+        .contact-form {
+            padding: 30px;
+            background: #f4f6f9;
+            border-radius: 8px;
+        }
+
+        .contact-info h2,
+        .contact-form h2 {
+            color: #102b42;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: #596574;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .contact-info a {
+            color: #e51d35;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-form label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #263746;
+            font-weight: 600;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd2da;
+            border-radius: 5px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            margin-top: 20px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 5px;
+            background: #e51d35;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background: #bd1429;
+        }
+
+        .contact-note {
+            font-size: 13px;
+            color: #66717d;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 768px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-heading h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="top-header">
+
+        <div class="logo">
+            <div class="logo-box">W</div>
+        </div>
+
+        <div class="logo-text">
+            <h1>WORLD WIDE</h1>
+            <span>NEWS</span>
+        </div>
+
+        <div class="header-actions">
+            <a href="./signup.html">Sign in</a>
+        </div>
+
+    </div>
+
+    <nav class="navbar">
+
+        <button class="menu-toggle"
+        aria-expanded="false"
+        onclick="this.setAttribute('aria-expanded',
+        this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')">
+            ☰ Menu
+        </button>
+
+        <div class="nav-links">
+            <a href="./home.html">Home</a>
+            <a href="./news.html">News</a>
+            <a href="./world.html">World</a>
+            <a href="./politics.html">Politics</a>
+            <a href="./Business.html">Business</a>
+            <a href="./Technology.html">Technology</a>
+            <a href="./Science.html">Science</a>
+            <a href="./Health.html">Health</a>
+            <a href="./Entertainment.html">Entertainment</a>
+            <a href="./Sports.html">Sports</a>
+            <a href="./Environment.html">Environment</a>
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- CONTACT CONTENT -->
+<main class="contact-container">
+
+    <section class="contact-heading">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            We'd love to hear from you.
+            Send us your questions, suggestions
+            or feedback.
+        </p>
+
+    </section>
+
+
+    <div class="contact-layout">
+
+        <!-- CONTACT INFORMATION -->
+        <section class="contact-info">
+
+            <h2>Get In Touch</h2>
+
+            <p>
+                Have a question about our news coverage,
+                website or editorial content?
+                Contact our team through email.
+            </p>
+
+            <p>
+                <strong>Newsroom Email</strong><br>
+
+                <a href="mailto:newsroom@worldwidenews.com">
+                    newsroom@worldwidenews.com
+                </a>
+            </p>
+
+            <p>
+                <strong>Website</strong><br>
+                WORLD WIDE NEWS
+            </p>
+
+            <p>
+                We aim to respond to genuine inquiries
+                as soon as reasonably possible.
+            </p>
+
+        </section>
+
+
+        <!-- CONTACT FORM -->
+        <section class="contact-form">
+
+            <h2>Send Us a Message</h2>
+
+            <form id="contactForm">
+
+                <label for="name">Your Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="subject">Subject</label>
+
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Enter subject"
+                    required
+                >
+
+                <label for="message">Your Message</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your message..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+                <p class="contact-note">
+                    This form is a front-end design.
+                    Message submission is not connected yet.
+                    You can contact us through the email above.
+                </p>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+    <div class="footer-bottom">
+
+        <p>© 2026 WORLD WIDE NEWS. All rights reserved.</p>
+
+        <div class="bottom-links">
+            <a href="./about.html">About Us</a>
+            <a href="./privacy-policy.html">Privacy Policy</a>
+            <a href="./terms.html">Terms</a>
+            <a href="./contact.html">Contact</a>
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Account Settings | WORLD WIDE NEWS</title>
+
+    <link rel="stylesheet" href="../css-code/style.css">
+
+    <style>
+        .appearance-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .appearance-container h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .appearance-description {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .appearance-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 25px;
+            background: #fff;
+        }
+
+        .appearance-card h2 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .appearance-card p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .theme-option {
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fff;
+        }
+
+        .theme-option:hover {
+            border-color: #e51d35;
+        }
+
+        .theme-option.active {
+            border: 2px solid #e51d35;
+            background: #fff5f6;
+        }
+
+        .theme-option .theme-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .theme-option h3 {
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .theme-option small {
+            display: block;
+            color: #777;
+            margin-top: 6px;
+        }
+
+        body.dark-mode {
+            background: #121212;
+            color: #f1f1f1;
+        }
+
+        body.dark-mode .appearance-card {
+            background: #1e1e1e;
+            border-color: #444;
+        }
+
+        body.dark-mode .appearance-option,
+        body.dark-mode .theme-option {
+            background: #252525;
+            color: #fff;
+            border-color: #555;
+        }
+
+        body.dark-mode .theme-option.active {
+            border: 2px solid #e51d35;
+            background: #382126;
+        }
+
+        body.dark-mode .appearance-description,
+        body.dark-mode .appearance-card p,
+        body.dark-mode .theme-option small {
+            color: #bbb;
+        }
+
+        @media (max-width: 600px) {
+            .appearance-container {
+                margin: 25px auto;
+                padding: 15px;
+            }
+
+            .theme-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="appearance-container">
+
+        <h1>Account Settings</h1>
+        <p class="appearance-description">
+            Customize your WORLD WIDE NEWS experience.
+        </p>
+
+        <section class="appearance-card">
+
+            <h2>Appearance</h2>
+
+            <p>
+                Choose how WORLD WIDE NEWS looks on your device.
+            </p>
+
+            <div class="theme-options">
+
+                <div class="theme-option" data-theme="light">
+                    <div class="theme-icon">☀️</div>
+                    <h3>Light Mode</h3>
+                    <small>Bright appearance</small>
+                </div>
+
+                <div class="theme-option" data-theme="dark">
+                    <div class="theme-icon">🌙</div>
+                    <h3>Dark Mode</h3>
+                    <small>Easy on the eyes</small>
+                </div>
+
+                <div class="theme-option" data-theme="system">
+                    <div class="theme-icon">💻</div>
+                    <h3>System Default</h3>
+                    <small>Follow device settings</small>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const themeOptions = document.querySelectorAll(".theme-option");
+
+        const THEME_KEY = "wwnewsTheme";
+
+        function applyTheme(theme) {
+            let selectedTheme = theme;
+
+            if (theme === "system") {
+                selectedTheme = window.matchMedia(
+                    "(prefers-color-scheme: dark)"
+                ).matches ? "dark" : "light";
+            }
+
+            document.documentElement.classList.toggle(
+                "dark-mode",
+                selectedTheme === "dark"
+            );
+
+            document.body.classList.toggle(
+                "dark-mode",
+                selectedTheme === "dark"
+            );
+
+            themeOptions.forEach(option => {
+                option.classList.toggle(
+                    "active",
+                    option.dataset.theme === theme
+                );
+            });
+        }
+
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem(THEME_KEY) || "system";
+
+        applyTheme(savedTheme);
+
+        // Change theme
+        themeOptions.forEach(option => {
+
+            option.addEventListener("click", () => {
+
+                const selectedTheme = option.dataset.theme;
+
+                localStorage.setItem(THEME_KEY, selectedTheme);
+
+                applyTheme(selectedTheme);
+
+            });
+
+        });
+
+        // Update system theme when device preference changes
+        window.matchMedia("(prefers-color-scheme: dark)")
+            .addEventListener("change", () => {
+
+                const currentTheme =
+                    localStorage.getItem(THEME_KEY) || "system";
+
+                if (currentTheme === "system") {
+                    applyTheme("system");
+                }
+
+            });
+    </script>
+
+</body>
+
+</html>

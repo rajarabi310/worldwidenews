@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | WORLD WIDE NEWS</title>
+    <link rel="stylesheet" href="../css-code/users.css">
+</head>
+<body>
+
+    <div class="users-container">
+
+        <header class="users-header">
+            <div>
+                <h1>Manage Users</h1>
+                <p>View all registered website users</p>
+            </div>
+
+            <button id="back-btn">Back to Dashboard</button>
+        </header>
+
+        <main class="users-content">
+
+            <div class="users-summary">
+                <h2>Total Registered Users: <span id="total-users">0</span></h2>
+            </div>
+
+            <div class="users-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Registration Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="users-table-body">
+                        <tr>
+                            <td colspan="3">Loading users...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="../java-script/users.js"></script>
+</body>
+</html>

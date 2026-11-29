@@ -1,0 +1,137 @@
+
+/* PROFILE PAGE */
+
+.profile-header {
+    min-height: 85px;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e5e7eb;
+    background: #ffffff;
+}
+
+.profile-header a {
+    color: #e51d35;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.profile-header h2 {
+    color: #111827;
+    font-size: 22px;
+}
+
+/* MAIN CONTAINER */
+
+.profile-container {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.profile-container > h1 {
+    font-size: 32px;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.profile-container > p {
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* AVATAR */
+
+.profile-avatar {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e51d35;
+    color: #ffffff;
+    font-size: 45px;
+    font-weight: bold;
+}
+
+/* USER NAME AND EMAIL */
+
+.profile-card h2 {
+    color: #111827;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.profile-card > p {
+    color: #6b7280;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+/* PROFILE DETAILS */
+
+.profile-details {
+    border-top: 1px solid #e5e7eb;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.profile-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 5px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.profile-detail strong {
+    color: #374151;
+    font-size: 15px;
+}
+
+.profile-detail span {
+    color: #6b7280;
+    font-size: 15px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .profile-header {
+        padding: 15px 5%;
+    }
+
+    .profile-header h2 {
+        font-size: 17px;
+    }
+
+    .profile-container {
+        margin: 35px auto;
+    }
+
+    .profile-card {
+        padding: 25px 18px;
+    }
+
+    .profile-detail {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}

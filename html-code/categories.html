@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Categories | WORLD WIDE NEWS</title>
+
+    <link rel="stylesheet" href="../css-code/categories.css">
+</head>
+
+<body>
+
+    <div class="categories-container">
+
+        <header class="categories-header">
+            <div>
+                <h1>Manage Categories</h1>
+                <p>Add, edit and delete news categories</p>
+            </div>
+
+            <button id="back-btn">Back to Dashboard</button>
+        </header>
+
+        <main class="categories-content">
+
+            <section class="category-form-section">
+
+                <h2 id="form-heading">Add New Category</h2>
+
+                <form id="category-form">
+
+                    <input type="hidden" id="category-id">
+
+                    <label for="category-name">Category Name</label>
+                    <input
+                        type="text"
+                        id="category-name"
+                        placeholder="Enter category name"
+                        required
+                    >
+
+                    <label for="category-description">Description</label>
+                    <textarea
+                        id="category-description"
+                        placeholder="Enter category description"
+                        rows="4"
+                    ></textarea>
+
+                    <div class="form-actions">
+                        <button type="submit" id="save-btn">
+                            Add Category
+                        </button>
+
+                        <button type="button" id="cancel-btn">
+                            Cancel
+                        </button>
+                    </div>
+
+                    <p id="category-message"></p>
+
+                </form>
+
+            </section>
+
+            <section class="category-list-section">
+
+                <h2>All Categories</h2>
+
+                <div class="category-table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Date Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="categories-table-body">
+                            <tr>
+                                <td colspan="4">Loading categories...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../java-script/categories.js"></script>
+
+</body>
+</html>
